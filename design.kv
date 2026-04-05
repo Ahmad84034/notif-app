@@ -1,0 +1,53 @@
+<MainLayout>:
+    orientation: "vertical"
+    padding: 20
+    spacing: 10
+
+    TextInput:
+        id: name_input
+        hint_text: "الاسم"
+
+    TextInput:
+        id: amount_input
+        hint_text: "المبلغ"
+
+    TextInput:
+        id: time_input
+        hint_text: "الوقت"
+
+    Button:
+        text: "إظهار الإشعار"
+        on_press: root.show_notification()
+
+    FloatLayout:
+        BoxLayout:
+            id: notif
+            orientation: "vertical"
+            size_hint: 0.9, None
+            height: 120
+            pos_hint: {"top": 1, "center_x": 0.5}
+            padding: 15
+            spacing: 5
+            opacity: 0
+
+            canvas.before:
+                Color:
+                    rgba: (0.9,0.9,0.9,1)
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [20]
+
+            Label:
+                text: "بال باي - محفظتي"
+                bold: True
+
+            Label:
+                id: notif_time
+
+            Label:
+                id: notif_text
+
+            Label:
+                id: notif_amount
+                bold: True
